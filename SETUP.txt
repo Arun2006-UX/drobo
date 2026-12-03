@@ -1,0 +1,34 @@
+DROBO WARS 26 — WEBSITE SETUP
+
+FILES
+- index.html: complete responsive website
+- config.js: place your Google Apps Script Web App URL here
+- Code.gs: Google Apps Script backend to save registrations in Google Sheets
+
+IMPORTANT
+The form is NOT connected to a shared database until you complete the Google Sheets setup below.
+Do not publish the site as a live registration portal until you have tested a submission and confirmed that it appears in your Sheet.
+
+CONNECT REGISTRATIONS TO GOOGLE SHEETS
+1. Create a new Google Sheet. Name the first sheet tab: Registrations
+2. In that Sheet, open Extensions > Apps Script.
+3. Open Code.gs in this folder, copy all its contents, and paste into the Apps Script editor. Save.
+4. Click Deploy > New deployment.
+5. Select type "Web app".
+6. Set "Execute as" to "Me" and "Who has access" to "Anyone". Deploy and authorize.
+7. Copy the Web App URL ending in /exec.
+8. Open config.js and paste the URL inside the quotes for scriptUrl.
+9. Upload index.html and config.js to a static hosting service (for example, Netlify or GitHub Pages).
+10. Test a registration. Check that a new row appears in the Registrations tab.
+
+CUSTOMIZE BEFORE GOING LIVE
+- Venue is set to Rajalakshmi Institute of Technology. Add exact venue/location details if needed.
+- Add the organizer's contact email/phone.
+- Team size is set to 1–4 members maximum. Confirm eligibility, registration fees (currently to be announced), last date to register, and official rules.
+- Confirm whether the same team can enter both events.
+- Update the rules section with the final approved rules.
+- Test the website on mobile and desktop.
+- Add a privacy notice explaining who can access registration data and how it will be used.
+
+NOTE ABOUT THE CURRENT PREVIEW
+Without the Google Apps Script URL in config.js, the form displays a preview-only message and does not store or send participant information. This is intentional so entries are not silently lost.
